@@ -1,0 +1,10 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rhdh01-repo
+  namespace: alex-gitops
+  labels:
+    argocd.argoproj.io/secret-type: repository
+stringData:
+  url: https://demo-devhub@dev.azure.com/demo-devhub/application-D/_git/rhdh01-gitops

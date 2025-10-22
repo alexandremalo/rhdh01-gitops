@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rhdh01-dev
+  namespace: alex-gitops
+  labels:
+    app: rhdh01-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rhdh01-dev
+  template:
+    metadata:
+      labels:
+       app: rhdh01-dev
+    spec:
+      containers:
+        - name: container
+          image: quay.io/alexmalo/devhub-demo:rhdh01-dev
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP          
+          imagePullPolicy: Always
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 128Mi
